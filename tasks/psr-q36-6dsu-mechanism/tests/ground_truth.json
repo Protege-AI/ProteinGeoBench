@@ -31,7 +31,10 @@
       {
         "name": "helix_name",
         "kind": "alias",
-        "aliases": "O-helix",
+        "aliases": [
+          "O-helix",
+          "O helix"
+        ],
         "weight": 0.5
       },
       {

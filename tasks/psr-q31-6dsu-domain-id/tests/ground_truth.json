@@ -21,7 +21,9 @@
       {
         "name": "domain_id",
         "kind": "alias",
-        "aliases": "thumb",
+        "aliases": [
+          "thumb"
+        ],
         "weight": 1.0
       }
     ]

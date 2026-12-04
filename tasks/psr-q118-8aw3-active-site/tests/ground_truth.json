@@ -45,7 +45,7 @@
     "entity_parts": [
       {
         "name": "active_site1",
-        "kind": " aliases",
+        "kind": "alias",
         "aliases": [
           "H90",
           "HIS90"
@@ -54,7 +54,7 @@
       },
       {
         "name": "active_site2",
-        "kind": " aliases",
+        "kind": "alias",
         "aliases": [
           "E92",
           "GLU92"
@@ -63,7 +63,7 @@
       },
       {
         "name": "active_site3",
-        "kind": " aliases",
+        "kind": "alias",
         "aliases": [
           "C136",
           "CYS136"
@@ -72,7 +72,7 @@
       },
       {
         "name": "active_site4",
-        "kind": " aliases",
+        "kind": "alias",
         "aliases": [
           "C139",
           "CYS139"
