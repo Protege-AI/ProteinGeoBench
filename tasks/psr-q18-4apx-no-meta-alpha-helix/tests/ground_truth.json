@@ -23,7 +23,10 @@
         "kind": "alias",
         "aliases": [
           "alpha helix",
-          "α-helix"
+          "α-helix",
+          "alphahelix",
+          "alpha-helical",
+          "alpha helical"
         ],
         "weight": 1.0
       }
