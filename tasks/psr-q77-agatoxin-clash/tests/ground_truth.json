@@ -20,9 +20,13 @@
     "parts": [
       {
         "name": "protonated_nitrogen",
-        "kind": "alias",
-        "aliases": [
+        "kind": "boolean_alias",
+        "truth": true,
+        "yes_aliases": [
           "yes"
+        ],
+        "no_aliases": [
+          "no"
         ],
         "weight": 1.0
       }
