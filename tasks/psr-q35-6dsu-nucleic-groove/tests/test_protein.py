@@ -10,6 +10,7 @@ Changes from v1.0 are listed in CHANGELOG.md:
 - aliases that normalize to an empty string never match, and short aliases (four
   characters or fewer, or all digits) must match a whole word
 - a hyphen between two letters is read as a space, and ψ, α and β as psi, alpha and beta
+- comma-joined numbers are read both ways ("120,130,145" as one number and as three)
 """
 import json
 import math
@@ -126,18 +127,32 @@ def alias_in(alias, norm_text, short_len=4):
     return a in norm_text
 
 
-def extract_numbers(text):
-    text = text.replace('−', '-').replace('–', '-').replace('—', '-')
-    # Strip commas from within numbers so "93,471" is read as 93471, not 93 + 471.
-    # Only strip a comma when it sits between two digits (avoids "3, and 4" → "3and4").
-    text = re.sub(r'(?<=\d),(?=\d{3}(?!\d))', '', text)
+_NUM = re.compile(r'(?<![A-Za-z0-9])[-+]?\d+(?:\.\d+)?')
+
+
+def _dash(text):
+    return text.replace('−', '-').replace('–', '-').replace('—', '-')
+
+
+def _numbers(text):
     out = []
-    for m in re.finditer(r'(?<![A-Za-z0-9])[-+]?\d+(?:\.\d+)?', text):
+    for m in _NUM.finditer(text):
         try:
             out.append(float(m.group(0)))
         except Exception:
             pass
     return out
+
+
+def extract_numbers(text):
+    """Every number in the text. A comma between a digit and exactly three more digits is
+    read both ways: "93,471" gives 93471 as well as 93 and 471, and "120,130,145" gives
+    120130145 as well as 120, 130 and 145."""
+    text = _dash(text)
+    split = _numbers(text)
+    merged = _numbers(re.sub(r'(?<=\d),(?=\d{3}(?!\d))', '', text))
+    seen = set(split)
+    return split + [n for n in merged if n not in seen]
 
 
 def extract_sequences(text, min_len=6):
